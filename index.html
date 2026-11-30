@@ -1,0 +1,1808 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="Kristel Ann B. Miquela - BSIT Student Portfolio">
+<title>Kristel Ann B. Miquela | Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #f5f1e8;
+  --paper: #fffdf8;
+  --green: #254d3c;
+  --green-light: #e5ede6;
+  --orange: #e99c68;
+  --text: #292e29;
+  --muted: #777b72;
+  --line: #e5e0d6;
+  --shadow: 0 15px 40px rgba(37,77,60,.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.7;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+
+header {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(245,241,232,.96);
+  backdrop-filter: blur(12px);
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.nav-links a {
+  transition: .2s;
+}
+
+.nav-links a:hover {
+  color: #c87946;
+}
+
+.menu-btn {
+  display: none;
+  border: none;
+  background: none;
+  color: var(--green);
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 650px;
+  padding: 90px 0;
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.eyebrow {
+  color: #b66d40;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  color: var(--green);
+  font-size: clamp(45px, 7vw, 78px);
+  line-height: 1.12;
+  margin: 18px 0;
+  letter-spacing: -2px;
+}
+
+.hero h1 span {
+  color: #d98c5d;
+  font-style: italic;
+}
+
+.hero-description {
+  color: var(--muted);
+  max-width: 510px;
+  font-size: 15px;
+  margin-bottom: 28px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn {
+  padding: 13px 23px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-block;
+  transition: .25s;
+}
+
+.btn-primary {
+  background: var(--green);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #183829;
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  border: 1px solid var(--green);
+  color: var(--green);
+}
+
+.btn-outline:hover {
+  background: var(--green-light);
+}
+
+.profile-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 350px;
+  margin: 0 auto;
+  padding: 18px;
+  background: #e5eadf;
+  border-radius: 48% 48% 14px 14px;
+}
+
+.profile-frame {
+  width: 100%;
+  height: 430px;
+  overflow: hidden;
+  border-radius: 48% 48% 12px 12px;
+  border: 5px solid #fffaf1;
+  box-shadow: 0 15px 35px rgba(35, 65, 48, 0.12);
+}
+
+.profile-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .profile-wrap {
+    max-width: 280px;
+  }
+
+  .profile-frame {
+    height: 350px;
+  }
+}
+
+
+
+section {
+  padding: 85px 0;
+  scroll-margin-top: 70px;
+}
+
+.section-heading {
+  margin-bottom: 38px;
+}
+
+.section-number {
+  color: #bd774e;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 4vw, 45px);
+  color: var(--green);
+  margin-top: 5px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.about {
+  background: var(--paper);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+
+.about-text {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.about-text h3 {
+  margin-bottom: 8px;
+}
+
+.about-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.info-item {
+  padding: 17px;
+  background: var(--cream);
+  border-left: 3px solid var(--orange);
+}
+
+.info-item small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.info-item strong {
+  color: var(--green);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.objective-card {
+  margin-top: 25px;
+  padding: 28px;
+  background: var(--green-light);
+  border-left: 4px solid var(--orange);
+}
+
+.objective-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  color: var(--green);
+  margin-bottom: 10px;
+}
+
+.objective-card p {
+  font-size: 14px;
+  color: #52665a;
+}
+
+.interest-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.interest-list span {
+  background: var(--paper);
+  color: var(--green);
+  padding: 7px 13px;
+  font-size: 11px;
+  border-radius: 3px;
+  font-weight: 700;
+}
+
+.education-card {
+  background: var(--paper);
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  border-left: 5px solid var(--green);
+  box-shadow: var(--shadow);
+}
+
+.education-card h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--green);
+  font-size: 23px;
+}
+
+.education-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.year-tag {
+  display: inline-block;
+  background: var(--green-light);
+  color: var(--green);
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.skills-section {
+  background: var(--green);
+  color: white;
+}
+
+.skills-section .section-heading h2 {
+  color: white;
+}
+
+.skills-section .section-heading p {
+  color: #d0dbd2;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.skill-card {
+  padding: 24px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.15);
+  transition: .25s;
+}
+
+.skill-card:hover {
+  background: rgba(255,255,255,.15);
+  transform: translateY(-5px);
+}
+
+.skill-card h3 {
+  color: #f0ad7e;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-tags span {
+  padding: 6px 11px;
+  background: rgba(255,255,255,.12);
+  border-radius: 3px;
+  font-size: 12px;
+}
+
+.proficiency {
+  margin-top: 25px;
+  color: #d0dbd2;
+  font-size: 13px;
+}
+
+.proficiency strong {
+  color: #f0ad7e;
+}
+
+.projects-section {
+  background: var(--paper);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  align-items: start;
+}
+
+.project-card {
+  border: 1px solid var(--line);
+  background: white;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+
+.project-gallery {
+  height: 260px;
+  position: relative;
+  overflow: hidden;
+  background: #edf1eb;
+}
+
+.project-slides {
+  width: 100%;
+  height: 100%;
+}
+
+.project-slide {
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.project-slide.active {
+  display: block;
+  animation: slideFade .3s ease;
+}
+
+.project-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #edf1eb;
+  cursor: zoom-in;
+}
+
+@keyframes slideFade {
+  from { opacity: .4; }
+  to { opacity: 1; }
+}
+
+.gallery-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 39px;
+  height: 39px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(37,77,60,.9);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  z-index: 2;
+  transition: .2s;
+}
+
+.gallery-btn:hover {
+  background: var(--orange);
+}
+
+.gallery-btn.prev {
+  left: 12px;
+}
+
+.gallery-btn.next {
+  right: 12px;
+}
+
+.gallery-counter {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  background: rgba(37,77,60,.9);
+  color: white;
+  font-size: 11px;
+  padding: 5px 12px;
+  border-radius: 20px;
+}
+
+.project-content {
+  padding: 25px;
+}
+
+.project-category {
+  color: #b66d40;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.project-content h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--green);
+  font-size: 24px;
+  margin: 8px 0;
+}
+
+.project-content p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.project-role {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--green);
+}
+
+.tech-list {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.tech-list span {
+  font-size: 11px;
+  background: var(--cream);
+  padding: 5px 10px;
+  border-radius: 3px;
+  color: var(--green);
+}
+
+.certificate-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.certificate-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: .25s;
+}
+
+.certificate-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+
+.seminar-image {
+  height: 220px;
+  position: relative;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: #e9e5dc;
+}
+
+.seminar-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: .3s;
+}
+
+.view-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(37,77,60,.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: .25s;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.seminar-image:hover .view-overlay {
+  opacity: 1;
+}
+
+.seminar-info {
+  padding: 18px;
+}
+
+.seminar-info h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--green);
+  font-size: 19px;
+  margin: 8px 0 12px;
+}
+
+.seminar-info p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.image-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(12,17,13,.96);
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 65px 25px 25px;
+}
+
+.image-modal.active {
+  display: flex;
+}
+
+.image-modal img {
+  max-width: 95%;
+  max-height: 82vh;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 28px;
+  border: none;
+  background: none;
+  color: white;
+  font-size: 42px;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  color: var(--orange);
+}
+
+.modal-caption {
+  color: #ddd;
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+.contact-section {
+  background: #e9a16f;
+}
+
+.contact-section .section-heading h2 {
+  color: #263d30;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.contact-text {
+  color: #59432f;
+  font-size: 14px;
+}
+
+.contact-card {
+  background: var(--paper);
+  padding: 25px;
+  box-shadow: var(--shadow);
+}
+
+.contact-item {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.contact-item strong {
+  color: var(--green);
+  display: block;
+}
+
+.contact-item a {
+  color: #a65f37;
+}
+
+.contact-item a:hover {
+  text-decoration: underline;
+}
+
+footer {
+  background: var(--green);
+  color: white;
+  text-align: center;
+  padding: 25px;
+  font-size: 12px;
+}
+
+footer p + p {
+  color: #c8d5ca;
+  margin-top: 4px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: .7s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width: 850px) {
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 65px;
+    text-align: center;
+    gap: 55px;
+  }
+
+  .hero-description {
+    margin: 0 auto 25px;
+  }
+
+  .buttons {
+    justify-content: center;
+  }
+
+  .profile-wrap {
+    width: 75%;
+  }
+
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .certificate-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: var(--paper);
+    padding: 25px;
+    flex-direction: column;
+    gap: 15px;
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+}
+
+@media(max-width: 580px) {
+
+  .project-grid,
+  .certificate-grid,
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-info {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  section {
+    padding: 65px 0;
+  }
+
+  .profile-wrap {
+    width: 80%;
+  }
+
+  .project-gallery {
+    height: 240px;
+    background: #edf1eb;
+  }
+
+  .project-slide img {
+    object-fit: contain;
+  }
+
+  .project-content {
+    padding: 18px;
+  }
+
+  .project-content h3 {
+    font-size: 20px;
+  }
+
+  .project-content p,
+  .project-role {
+    overflow-wrap: anywhere;
+  }
+
+  .gallery-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .seminar-image {
+    height: 210px;
+  }
+
+  .profile-note {
+    left: -10px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="container">
+
+    <a href="#home" class="logo">Kristel Ann Miquela</a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certificates">Seminars</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <button class="menu-btn" onclick="toggleMenu()"
+            aria-label="Toggle navigation">☰</button>
+
+  </nav>
+</header>
+
+<main>
+
+
+
+<section class="container hero" id="home">
+
+  <div>
+
+    <div class="eyebrow">
+      BSIT Student · Future IT Professional
+    </div>
+
+    <h1>
+      Hello, I'm<br>
+      <span>Kristel Ann</span><br>
+      Miquela.
+    </h1>
+
+    <p class="hero-description">
+      A fourth-year Information Technology student at
+      St. Anthony's College, passionate about programming,
+      technology, troubleshooting, and continuous learning.
+      Currently seeking an internship opportunity to gain
+      practical industry experience.
+    </p>
+
+    <div class="buttons">
+      <a href="#projects" class="btn btn-primary">
+        Explore My Work ↗
+      </a>
+
+      <a href="#contact" class="btn btn-outline">
+        Get In Touch
+      </a>
+    </div>
+
+  </div>
+
+  <div class="profile-wrap">
+
+    <div class="profile-frame">
+     
+      <img src="assests/profile.png"
+           alt="Kristel Ann B. Miquela">
+    </div>
+
+    <div class="profile-note">
+      Learning · Creating · Growing
+    </div>
+
+  </div>
+
+</section>
+
+<section class="about" id="about">
+<div class="container reveal">
+
+  <div class="section-heading">
+    <span class="section-number">01 / ABOUT ME</span>
+    <h2>A little about myself.</h2>
+    <p>Getting to know the person behind the code.</p>
+  </div>
+
+  <div class="about-grid">
+
+    <div class="about-text">
+
+      <p>
+        Hello! I'm Kristel Ann B. Miquela, a fourth-year
+        Bachelor of Science in Information Technology student
+        at St. Anthony's College.
+      </p>
+
+      <br>
+
+      <p>
+        I am an aspiring IT professional interested in programming,
+        web development, technical troubleshooting, and computer
+        networking. I enjoy exploring technologies and developing
+        my technical knowledge through academic activities and
+        hands-on learning.
+      </p>
+
+      <br>
+
+      <p>
+        My goal is to gain practical industry experience,
+        enhance my technical capabilities, and contribute
+        positively to a professional IT team.
+      </p>
+
+    </div>
+
+    <div class="about-info">
+
+      <div class="info-item">
+        <small>Full Name</small>
+        <strong>Kristel Ann B. Miquela</strong>
+      </div>
+
+      <div class="info-item">
+        <small>Age</small>
+        <strong>23 Years Old</strong>
+      </div>
+
+      <div class="info-item">
+        <small>Location</small>
+        <strong>San Angel, San Jose, Antique</strong>
+      </div>
+
+      <div class="info-item">
+        <small>Year Level</small>
+        <strong>4th Year BSIT</strong>
+      </div>
+
+      <div class="info-item">
+        <small>School</small>
+        <strong>St. Anthony's College</strong>
+      </div>
+
+      <div class="info-item">
+        <small>Academic Year</small>
+        <strong>2022–Present</strong>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="objective-card">
+
+    <h3>Career Objective</h3>
+
+    <p>
+      To gain hands-on technical experience through an internship
+      opportunity where I can apply my academic knowledge, enhance
+      my programming and troubleshooting skills, and develop my
+      capabilities in IT support and software development.
+      I am eager to learn from experienced professionals, adapt
+      to new technologies, and contribute positively to an
+      organization's technical operations.
+    </p>
+
+    <div class="interest-list">
+      <span>IT Support</span>
+      <span>Networking</span>
+      <span>Troubleshooting</span>
+      <span>Graphic Design</span>
+      
+    </div>
+
+  </div>
+
+</div>
+</section>
+
+
+
+<section id="education">
+<div class="container reveal">
+
+  <div class="section-heading">
+    <span class="section-number">02 / EDUCATION</span>
+    <h2>My academic journey.</h2>
+    <p>My educational background and academic experience.</p>
+  </div>
+
+  <div class="education-card">
+
+    <span class="year-tag">2022 – Present</span>
+
+    <h3>
+      Bachelor of Science in Information Technology
+    </h3>
+
+    <p>St. Anthony's College</p>
+
+    <p>Fourth Year College Student</p>
+
+  </div>
+
+</div>
+</section>
+
+
+<section class="skills-section" id="skills">
+<div class="container reveal">
+
+  <div class="section-heading">
+    <span class="section-number">03 / TECHNICAL SKILLS</span>
+    <h2>Tools I work with.</h2>
+    <p>Technologies and tools I have learned and used.</p>
+  </div>
+
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <h3>Programming Languages</h3>
+      <div class="skill-tags">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+        <span>PHP</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <h3>Database Management</h3>
+      <div class="skill-tags">
+        <span>MySQL</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <h3>Frameworks & Styling</h3>
+      <div class="skill-tags">
+        <span>Bootstrap</span>
+        <span>Tailwind CSS</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <h3>Development Tools</h3>
+      <div class="skill-tags">
+        <span>XAMPP</span>
+        <span>Visual Studio Code</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <h3>Design Tools</h3>
+      <div class="skill-tags">
+        <span>Figma</span>
+        <span>Canva</span>
+        <span>Photoshop</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <h3>Productivity Tools</h3>
+      <div class="skill-tags">
+        <span>Microsoft Word</span>
+        <span>Microsoft Excel</span>
+        <span>Microsoft PowerPoint</span>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="proficiency">
+    Overall Programming Proficiency:
+    <strong>Intermediate</strong>
+  </p>
+
+</div>
+</section>
+
+
+
+<section class="projects-section" id="projects">
+<div class="container reveal">
+
+  <div class="section-heading">
+    <span class="section-number">04 / SELECTED WORK</span>
+    <h2>Projects & experiences.</h2>
+    <p>
+      A collection of academic and personal projects.
+      Each project can contain multiple screenshots.
+    </p>
+  </div>
+
+  <div class="project-grid">
+
+    
+
+    <article class="project-card">
+
+      <div class="project-gallery">
+
+        <div class="project-slides">
+
+          <div class="project-slide active">
+            <img src="assests/project1.1.jpg"
+                 alt="Project 1 screenshot 1"
+                 onclick="openImage(this)">
+          </div>
+
+          <div class="project-slide">
+            <img src="assests/project1.2.jpg"
+                 alt="Project 1 screenshot 2"
+                 onclick="openImage(this)">
+          </div>
+        </div>
+
+        <button class="gallery-btn prev" type="button"
+                aria-label="Previous image"
+                onclick="changeProjectSlide(this,-1)">
+          &#10094;
+        </button>
+
+        <button class="gallery-btn next" type="button"
+                aria-label="Next image"
+                onclick="changeProjectSlide(this,1)">
+          &#10095;
+        </button>
+
+        <div class="gallery-counter">1 / 2</div>
+
+      </div>
+
+      <div class="project-content">
+
+        <span class="project-category">Academic Project</span>
+
+        <h3>An AI-Driven Mobile-Based catch Logging System for Enhanced Data Management in Marina, San Jose, Antique</h3>
+
+        <p>
+          “An AI-Driven Mobile-Based Catch Logging System for Enhanced Data Management in Marina, San Jose, Antique” is an offline-capable mobile app that logs catch data, GPS metadata, and AI-assisted species photos. When connectivity returns, it syncs securely to a web dashboard for validation and reporting.
+        </p>
+
+        <div class="project-role">
+          <strong>My Contribution:</strong>
+         Technical Documentation.
+        </div>
+
+        <div class="tech-list">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JavaScript</span>
+          <span>MySQL</span>
+          <span>Google Maps AI</span>
+        </div>
+
+      </div>
+
+    </article>
+
+    <article class="project-card">
+
+      <div class="project-gallery">
+
+        <div class="project-slides">
+
+          <div class="project-slide active">
+            <img src="assests/project2.1.jpg"
+                 alt="Project 2 screenshot 1"
+                 onclick="openImage(this)">
+          </div>
+
+          <div class="project-slide">
+            <img src="assests/project2.2.jpg"
+                 alt="Project 2 screenshot 2"
+                 onclick="openImage(this)">
+          </div>
+
+          <div class="project-slide">
+            <img src="assests/project2.3.jpg"
+                 alt="Project 2 screenshot 3"
+                 onclick="openImage(this)">
+          </div>
+
+        </div>
+
+        <button class="gallery-btn prev" type="button"
+                aria-label="Previous image"
+                onclick="changeProjectSlide(this,-1)">
+          &#10094;
+        </button>
+
+        <button class="gallery-btn next" type="button"
+                aria-label="Next image"
+                onclick="changeProjectSlide(this,1)">
+          &#10095;
+        </button>
+
+        <div class="gallery-counter">1 / 3</div>
+
+      </div>
+
+      <div class="project-content">
+
+        <span class="project-category">Academic Project</span>
+
+        <h3>Southern-Bound PUJ Dispatch and Queue Management System</h3>
+
+        <p>
+          The Southern-Bound PUJ Dispatch and Queue Management System is a web-based queue and dispatch management system that provides a real-time, automated,
+            and centralized solution for managing jeepney operations at the Robinsons Mall Antique
+            Southern-Bound Terminal.
+        </p>
+
+        <div class="project-role">
+          <strong>My Contribution: Technical Documentation</strong>
+        
+        </div>
+
+        <div class="tech-list">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JavaScript</span>
+          <span>MySQL</span>
+        </div>
+
+      </div>
+
+    </article>
+
+    <article class="project-card">
+
+      <div class="project-gallery">
+
+        <div class="project-slides">
+
+          <div class="project-slide active">
+            <img src="assests/project3.1.jpg"
+                 alt="Project 3 screenshot 1"
+                 onclick="openImage(this)">
+          </div>
+
+          <div class="project-slide">
+            <img src="assests/project3.2.jpg"
+                 alt="Project 3 screenshot 2"
+                 onclick="openImage(this)">
+          </div>
+
+          <div class="project-slide">
+            <img src="assests/project3.3.jpg"
+                 alt="Project 3 screenshot 3"
+                 onclick="openImage(this)">
+          </div>
+
+          <div class="project-slide">
+            <img src="assests/project3.4.jpg"
+                 alt="Project 3 screenshot 4"
+                 onclick="openImage(this)">
+          </div>
+
+
+        </div>
+
+        <button class="gallery-btn prev" type="button"
+                aria-label="Previous image"
+                onclick="changeProjectSlide(this,-1)">
+          &#10094;
+        </button>
+
+        <button class="gallery-btn next" type="button"
+                aria-label="Next image"
+                onclick="changeProjectSlide(this,1)">
+          &#10095;
+        </button>
+
+        <div class="gallery-counter">1 / 4</div>
+
+      </div>
+
+      <div class="project-content">
+
+        <span class="project-category">Academic Project</span>
+
+        <h3>Web-Based Ridge-to-Reef Environmental Stewardship System with Intelligent Environmental Incident Prioritization and Geospatial Hotspot Mapping for the Province of Antique</h3>
+
+        <p>
+         “Web-Based Ridge-to-Reef Environmental Stewardship System with Intelligent Environmental Incident Prioritization and Geospatial Hotspot Mapping for the Province of Antique” centralizes environmental incident reporting and conservation campaigns. It allows citizens to submit geotagged reports while equipping admins with automated duplicate checks, ECOTIQUE-RISK-v1 severity scoring, prioritized review queues, AI mitigation plans, and QR-tracked community events.
+        </p>
+
+        <div class="project-role">
+          <strong>My Contribution: Technical Documentation</strong>
+        
+        </div>
+
+        <div class="tech-list">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>PHP</span>
+          <span>MySQL</span>
+        </div>
+
+      </div>
+
+    </article>
+
+
+
+   
+
+</div>
+</section>
+
+<section id="certificates">
+<div class="container reveal">
+
+  <div class="section-heading">
+    <span class="section-number">05 / LEARNING EXPERIENCES</span>
+    <h2>Seminars & certificates.</h2>
+    <p>
+      Seminars, workshops, training, and professional development.
+      Click any image to view it in a larger size.
+    </p>
+  </div>
+
+  <div class="certificate-grid">
+
+    <article class="certificate-card">
+
+      <div class="seminar-image"
+           onclick="openCertificate(this)">
+
+        <img src="assests/cert/cert1.jpg"
+             alt="Seminar 1 certificate">
+
+        <div class="view-overlay">
+          <span>⌕ View Certificate</span>
+        </div>
+
+      </div>
+
+      <div class="seminar-info">
+
+        <span class="project-category">
+          Seminar
+        </span>
+
+        <h3>Cybersecurity Frontlines: Understanding Digital Threats</h3>
+
+        <p><strong>Date:</strong> September 2025</p>
+
+        <p><strong>Location:</strong> St. Anthony's College</p>
+
+      </div>
+
+    </article>
+
+    <article class="certificate-card">
+
+      <div class="seminar-image"
+           onclick="openCertificate(this)">
+
+        <img src="assests/cert/cert2.jpg"
+             alt="Seminar 2 certificate">
+
+        <div class="view-overlay">
+          <span>⌕ View Certificate</span>
+        </div>
+
+      </div>
+
+      <div class="seminar-info">
+
+        <span class="project-category">
+          Seminar
+        </span>
+
+        <h3>Career Readiness Workshop: Crafting Professional Applications Letters and Resume for Future IT Professionals</h3>
+
+        <p><strong>Date:</strong> November 2025</p>
+
+        <p><strong>Location:</strong> St. Anthony's College</p>
+
+      </div>
+
+    </article>
+
+    <article class="certificate-card">
+
+      <div class="seminar-image"
+           onclick="openCertificate(this)">
+
+        <img src="assests/cert/cert3.jpg"
+             alt="Seminar 3 certificate">
+
+        <div class="view-overlay">
+          <span>⌕ View Certificate</span>
+        </div>
+
+      </div>
+
+      <div class="seminar-info">
+
+        <span class="project-category">
+          Seminar
+        </span>
+
+        <h3>Mock Interview Workshop</h3>
+
+        <p><strong>Date:</strong> November 2025</p>
+
+        <p><strong>Location:</strong> St. Anthony's College</p>
+
+      </div>
+
+    </article>
+
+    <article class="certificate-card">
+
+      <div class="seminar-image"
+           onclick="openCertificate(this)">
+
+        <img src="assests/cert/cert4.jpg"
+             alt="Seminar 4 certificate">
+
+        <div class="view-overlay">
+          <span>⌕ View Certificate</span>
+        </div>
+
+      </div>
+
+      <div class="seminar-info">
+
+        <span class="project-category">
+          Seminar
+        </span>
+
+        <h3>Emergency First Aid Training</h3>
+
+        <p><strong>Date:</strong> September 2025</p>
+
+        <p><strong>Location:</strong> St. Anthony's College</p>
+
+      </div>
+
+    </article>
+
+    <article class="certificate-card">
+
+      <div class="seminar-image"
+           onclick="openCertificate(this)">
+
+        <img src="assests/cert/cert5.jpg"
+             alt="Seminar 5 certificate">
+
+        <div class="view-overlay">
+          <span>⌕ View Certificate</span>
+        </div>
+
+      </div>
+
+      <div class="seminar-info">
+
+        <span class="project-category">
+          Seminar
+        </span>
+
+        <h3>Cybersecurity in the Age of Artificial Intelligence</h3>
+
+        <p><strong>Date:</strong> December 2025</p>
+
+        <p><strong>Location:</strong> St. Anthony's College</p>
+
+      </div>
+
+    </article>
+    
+    <article class="certificate-card">
+
+      <div class="seminar-image"
+           onclick="openCertificate(this)">
+
+        <img src="assests/cert/cert6.jpg"
+             alt="Seminar 6 certificate">
+
+        <div class="view-overlay">
+          <span>⌕ View Certificate</span>
+        </div>
+
+      </div>
+
+      <div class="seminar-info">
+
+        <span class="project-category">
+          Seminar
+        </span>
+
+        <h3>Introduction to 56 Network and the Vision of 6G in the Future</h3>
+
+        <p><strong>Date:</strong> October 2024</p>
+
+        <p><strong>Location:</strong> St. Anthony's College</p>
+
+      </div>
+
+    </article>
+
+    <article class="certificate-card">
+
+      <div class="seminar-image"
+           onclick="openCertificate(this)">
+
+        <img src="assests/cert/cert7.jpg"
+             alt="Seminar 7 certificate">
+
+        <div class="view-overlay">
+          <span>⌕ View Certificate</span>
+        </div>
+
+      </div>
+
+      <div class="seminar-info">
+
+        <span class="project-category">
+          Seminar
+        </span>
+
+        <h3>Fundamentals of Cybersecurity Success</h3>
+
+        <p><strong>Date:</strong> October 2024</p>
+
+        <p><strong>Location:</strong> St. Anthony's College</p>
+
+      </div>
+
+    </article>
+
+    
+
+  </div>
+
+</div>
+</section>
+
+<section class="contact-section" id="contact">
+<div class="container reveal">
+
+  <div class="section-heading">
+    <span class="section-number">06 / CONTACT</span>
+    <h2>Let's connect.</h2>
+    <p>
+      Open to internship opportunities and professional connections.
+    </p>
+  </div>
+
+  <div class="contact-grid">
+
+    <div class="contact-text">
+
+      <p>
+        Interested in working together or offering an internship
+        opportunity? Feel free to reach out through my contact details.
+      </p>
+
+      <br>
+
+      <p>
+        I would be happy to connect, gain new experiences,
+        and learn from other IT professionals.
+      </p>
+
+    </div>
+
+    <div class="contact-card">
+
+      <div class="contact-item">
+        <strong>Email Address</strong>
+        <a href="mailto:kristelannmiquela100220@gmail.com">
+          kristelannmiquela100220@gmail.com
+        </a>
+      </div>
+
+      <div class="contact-item">
+        <strong>Phone Number</strong>
+        <a href="tel:09679157199">
+          09679157199
+        </a>
+      </div>
+
+      <div class="contact-item">
+        <strong>Facebook</strong>
+        <a href="https://www.facebook.com/"
+           target="_blank"
+           rel="noopener noreferrer">
+          Kristel Miquela
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+</section>
+
+</main>
+
+<div class="image-modal" id="imageModal"
+     onclick="closeImageModal(event)">
+
+  <button class="modal-close"
+          type="button"
+          onclick="closeImageModal()"
+          aria-label="Close image viewer">
+    &times;
+  </button>
+
+  <img id="modalImage" src="" alt="Enlarged portfolio image">
+
+  <p class="modal-caption">
+    Press ESC or click outside the image to close.
+  </p>
+
+</div>
+
+<footer>
+  <p>© 2026 Kristel Ann B. Miquela. All Rights Reserved.</p>
+  <p>Designed with purpose. Built with passion.</p>
+</footer>
+
+<script>
+
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('active');
+}
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('active');
+  });
+});
+
+
+function changeProjectSlide(button, direction) {
+
+  const gallery = button.closest('.project-gallery');
+  const slides = gallery.querySelectorAll('.project-slide');
+
+  let current = Array.from(slides).findIndex(slide =>
+    slide.classList.contains('active')
+  );
+
+  if (current < 0 || slides.length === 0) return;
+
+  slides[current].classList.remove('active');
+
+  current = (current + direction + slides.length) % slides.length;
+
+  slides[current].classList.add('active');
+
+  gallery.querySelector('.gallery-counter').textContent =
+    `${current + 1} / ${slides.length}`;
+}
+
+
+function showImage(src, alt) {
+
+  const modal = document.getElementById('imageModal');
+  const modalImage = document.getElementById('modalImage');
+
+  modalImage.src = src;
+  modalImage.alt = alt || 'Portfolio image';
+
+  modal.classList.add('active');
+  document.body.classList.add('modal-open');
+}
+
+function openImage(image) {
+  showImage(image.src, image.alt);
+}
+
+
+function openCertificate(container) {
+
+  const image = container.querySelector('img');
+
+  showImage(image.src, image.alt);
+}
+
+
+function closeImageModal(event) {
+
+  if (event && event.target !== event.currentTarget) {
+    return;
+  }
+
+  const modal = document.getElementById('imageModal');
+
+  modal.classList.remove('active');
+  document.body.classList.remove('modal-open');
+}
+
+
+document.addEventListener('keydown', function(event) {
+
+  if (event.key === 'Escape') {
+    closeImageModal();
+  }
+
+});
+
+
+const observer = new IntersectionObserver(entries => {
+
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+
+      entry.target.classList.add('show');
+
+      observer.unobserve(entry.target);
+    }
+
+  });
+
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(element => {
+  observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>
